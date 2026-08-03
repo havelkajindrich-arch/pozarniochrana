@@ -90,6 +90,22 @@ header h1 {
   box-shadow: 0 3px 10px rgba(0,0,0,0.18);
 }
 
+.menu button.locked {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.menu button.locked:hover {
+  filter: none;
+}
+
+.lock-icon {
+  display: inline-block;
+  font-size: 11px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
 .card {
   background: white;
   padding: 32px;
@@ -341,32 +357,36 @@ header h1 {
 
 .next-box {
   display: none;
-  text-align: right;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
   margin-top: 35px;
+  margin-left: auto;
 }
 
 .next-box.show {
-  display: block;
+  display: flex;
 }
 
 .next-arrow {
   border: none;
   background: transparent;
   color: var(--orange);
-  font-size: 58px;
-  line-height: 1;
+  font-size: 52px;
+  line-height: 0.8;
   cursor: pointer;
-  font-weight: 100;
-  transform: scaleX(2.1);
-  display: inline-block;
+  font-weight: 900;
+  display: block;
   font-family: Arial, sans-serif;
+  padding: 0;
+  margin: 0 auto 8px;
 }
 
 .next-text {
   color: var(--orange);
   font-weight: 900;
-  font-size: 18px;
-  margin-top: -4px;
+  font-size: 24px;
+  text-align: center;
 }
 
 .locked-note {
@@ -970,14 +990,30 @@ const data = [
 
 ];
 
+function canAccessChapter(index) {
+  return index === 0 || completed[index - 1];
+}
+
 function renderMenu() {
   const menu = document.getElementById("menu");
   menu.innerHTML = "";
 
   data.forEach((chapter, index) => {
     const button = document.createElement("button");
-    button.innerText = (index + 1) + ". " + chapter.title;
-    button.onclick = () => show(index);
+    const accessible = canAccessChapter(index);
+
+    button.innerHTML =
+      '<span class="lock-icon">' +
+      (accessible ? '🔓' : '🔒') +
+      '</span>' +
+      (index + 1) + ". " + chapter.title;
+
+    if (accessible) {
+      button.onclick = () => show(index);
+    } else {
+      button.classList.add("locked");
+      button.disabled = true;
+    }
 
     if (index === currentChapter) {
       button.classList.add("active");
@@ -988,6 +1024,10 @@ function renderMenu() {
 }
 
 function show(index) {
+  if (!canAccessChapter(index)) {
+    return;
+  }
+
   currentChapter = index;
   renderMenu();
 
@@ -998,7 +1038,7 @@ function show(index) {
     data[index].html +
     `
     <div id="nextBox" class="next-box ${chapterDone && !isLast ? "show" : ""}">
-      <button class="next-arrow" onclick="nextChapter()">⟶</button>
+      <button class="next-arrow" onclick="nextChapter()">➜</button>
       <div class="next-text">Další kapitola</div>
     </div>
 
@@ -1066,6 +1106,7 @@ function checkChapterCompletion(chapterIndex) {
 
   if (allCorrect) {
     completed[chapterIndex] = true;
+    renderMenu();
 
     if (chapterIndex < data.length - 1 && nextBox) {
       nextBox.classList.add("show");
@@ -1080,6 +1121,7 @@ function checkChapterCompletion(chapterIndex) {
 function nextChapter() {
   if (completed[currentChapter] && currentChapter < data.length - 1) {
     show(currentChapter + 1);
+    window.scrollTo(0, 0);
   }
 }
 
