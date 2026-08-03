@@ -63,22 +63,24 @@ header h1 {
 
 .menu {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 10px;
   margin-bottom: 18px;
 }
 
 .menu button {
-  padding: 12px 18px;
+  flex: 1;
+  padding: 12px 8px;
   cursor: pointer;
   border: none;
   background: var(--orange);
   color: white;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   font-family: 'Roboto', Arial, sans-serif;
+  white-space: nowrap;
 }
 
 .menu button:hover {
@@ -92,7 +94,8 @@ header h1 {
 
 .menu button.locked {
   cursor: not-allowed;
-  opacity: 0.58;
+  opacity: 1;
+  background: #777;
 }
 
 .menu button.locked:hover {
@@ -102,7 +105,7 @@ header h1 {
 .lock-icon {
   display: inline-block;
   font-size: 11px;
-  margin-right: 6px;
+  margin-left: 6px;
   vertical-align: 1px;
 }
 
@@ -1002,11 +1005,15 @@ function renderMenu() {
     const button = document.createElement("button");
     const accessible = canAccessChapter(index);
 
-    button.innerHTML =
-      '<span class="lock-icon">' +
-      (accessible ? '🔓' : '🔒') +
-      '</span>' +
-      (index + 1) + ". " + chapter.title;
+    if (index === 0) {
+      button.innerHTML = (index + 1) + ". " + chapter.title;
+    } else {
+      button.innerHTML =
+        (index + 1) + ". " + chapter.title +
+        '<span class="lock-icon">' +
+        (accessible ? '🔓' : '🔒') +
+        '</span>';
+    }
 
     if (accessible) {
       button.onclick = () => show(index);
