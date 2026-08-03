@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Školení PO</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -424,6 +424,29 @@ header h1 {
   text-decoration: underline;
 }
 
+.footer-bar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 30px;
+  padding: 8px 20px;
+  background: var(--orange);
+  color: white;
+  text-align: center;
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.footer-bar p {
+  margin: 1px 0;
+}
+
 ul li, ol li {
   margin-bottom: 10px;
   line-height: 1.45;
@@ -456,6 +479,12 @@ ul li, ol li {
   <div class="menu" id="menu"></div>
   <div id="content" class="card"></div>
 </div>
+
+<footer class="footer-bar">
+  <p>Web vytvořen pomocí GPT</p>
+  <p>Autor: Jindřich Havelka, Gymnázium Brno, Slovanské náměstí</p>
+  <p>Zdroje: AI, zmocněnec školy pro BOZP, PO a GDPR</p>
+</footer>
 
 <script>
 let currentChapter = 0;
